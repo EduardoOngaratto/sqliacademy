@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.nio.charset.StandardCharsets;
+
 @Controller
 public class AuthController {
 
@@ -50,6 +52,11 @@ public class AuthController {
 
         if (form.getSenha() != null && !form.getSenha().equals(form.getConfirmacaoSenha())) {
             result.rejectValue("confirmacaoSenha", "senha.diferente", "As senhas não conferem.");
+        }
+        if (!result.hasFieldErrors("senha") && form.getSenha() != null
+                && form.getSenha().getBytes(StandardCharsets.UTF_8).length > 72) {
+            result.rejectValue("senha", "senha.bytes",
+                    "A senha ultrapassa o limite de 72 bytes. Letras acentuadas e emojis ocupam mais espaço: use uma senha mais curta.");
         }
         if (!result.hasFieldErrors("email") && usuarioService.emailJaCadastrado(form.getEmail())) {
             result.rejectValue("email", "email.duplicado", "Este e-mail já está cadastrado.");

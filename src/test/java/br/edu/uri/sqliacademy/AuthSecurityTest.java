@@ -142,6 +142,17 @@ class AuthSecurityTest {
     }
 
     @Test
+    void cadastroComSenhaAcimaDe72Bytes() throws Exception {
+        String senha = "ç".repeat(40); // 40 caracteres, 80 bytes em UTF-8
+        mvc.perform(post("/cadastro").with(csrf())
+                        .param("nome", "Fulano").param("email", "fulano@x.com")
+                        .param("senha", senha).param("confirmacaoSenha", senha))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("A senha ultrapassa o limite de 72 bytes.")));
+        verify(usuarioService, never()).cadastrarAluno(any());
+    }
+
+    @Test
     void cadastroValidoNormalizaEmail() throws Exception {
         mvc.perform(post("/cadastro").with(csrf())
                         .param("nome", " Fulano ").param("email", "  Fulano@X.com ")

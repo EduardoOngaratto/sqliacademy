@@ -18,7 +18,7 @@ public class CadastroForm {
     @Size(max = 150, message = "O e-mail deve ter no máximo 150 caracteres.")
     private String email;
 
-    // Maximo de 64 porque o BCrypt so aceita ate 72 bytes (acentos ocupam 2 bytes)
+    // Maximo de 64 caracteres; o limite de 72 bytes do BCrypt e conferido no AuthController
     @NotNull(message = "Informe a senha.")
     @Size(min = 8, max = 64, message = "A senha deve ter entre 8 e 64 caracteres.")
     private String senha;
